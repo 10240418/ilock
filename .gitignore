@@ -1,0 +1,29 @@
+# 1. 临时文件和测试数据
+tmp/
+
+# 2. 日志文件
+*.log
+logs/
+
+# 3. 编辑器目录和文件
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+*.swo
+
+# 4. 系统文件
+.DS_Store
+Thumbs.db
+
+# 5. 本地配置文件（子项目已有自己的 .gitignore 样处理具体依赖）
+.env
+.env.*
+
+# 6. OS 生成的配置或缓存文件
+*.swp
+*~
+
+# 7. 临时构建或导出文件
+*.bak
+*.tmp

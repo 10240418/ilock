@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "document": {
+    "name": "iLock Admin Console"
+  },
+  "pages": [
+    {
+      "id": "dashboard-page",
+      "name": "Dashboard",
+      "children": [
+        {
+          "id": "dashboard-frame",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "width": 1440,
+          "minHeight": 1024,
+          "padding": {
+            "top": 32,
+            "right": 32,
+            "bottom": 32,
+            "left": 32
+          },
+          "itemSpacing": 24,
+          "fills": [
+            {
+              "type": "SOLID",
+              "tokenRef": "color.bg.canvas"
+            }
+          ],
+          "children": [
+            {
+              "id": "hero-metrics",
+              "type": "FRAME",
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 16,
+              "children": [
+                {
+                  "id": "metric-online",
+                  "type": "INSTANCE",
+                  "componentRef": "stat-card",
+                  "variant": "metric",
+                  "props": {
+                    "title": "在线设备",
+                    "value": "1,024"
+                  }
+                },
+                {
+                  "id": "metric-offline",
+                  "type": "INSTANCE",
+                  "componentRef": "stat-card",
+                  "variant": "metric",
+                  "props": {
+                    "title": "离线设备",
+                    "value": "32"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "latest-alerts-panel",
+              "type": "FRAME",
+              "layoutMode": "VERTICAL",
+              "itemSpacing": 12,
+              "children": [
+                {
+                  "id": "latest-alerts-title",
+                  "type": "TEXT",
+                  "characters": "最新告警",
+                  "textStyleRef": "font.title",
+                  "fillTokenRef": "color.text.primary"
+                },
+                {
+                  "id": "latest-alerts-table",
+                  "type": "INSTANCE",
+                  "componentRef": "data-table",
+                  "variant": "default",
+                  "props": {
+                    "columns": ["设备名称", "位置", "告警类型", "时间", "状态"],
+                    "rowLimit": 10
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "componentRefs": [
+    {
+      "id": "stat-card",
+      "kind": "local"
+    },
+    {
+      "id": "data-table",
+      "kind": "local"
+    }
+  ],
+  "tokens": {
+    "color.bg.canvas": "#F4F1EB",
+    "color.text.primary": "#1F2937"
+  }
+}
